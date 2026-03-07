@@ -1,16 +1,16 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { HashRouter } from "react-router-dom";
+import { RouterProvider, createHashRouter } from "react-router-dom";
+import { router as appRouter } from "./routes";
 import "./styles/style.css";
 import { AuthProvider } from "./shared/auth";
-import App from "./App";
+
+const router = createHashRouter(appRouter.routes);
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <AuthProvider>
-      <HashRouter>
-        <App />
-      </HashRouter>
+      <RouterProvider router={router} />
     </AuthProvider>
   </React.StrictMode>
 );
